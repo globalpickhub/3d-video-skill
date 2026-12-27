@@ -1,109 +1,340 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D Video Skill — Free Shot List & 3D Prompt Generator</title>
-<meta name="description" content="Free browser tool for 3D video creators: turn a product or subject into a shot list with camera moves, lighting notes and consistent 3D prompts. No sign-up.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Video Skill — Free Shot List & Prompt Generator | Global Pick Hub</title>
+<meta name="description" content="Free browser tool: turn one product description into a locked subject sheet, timed 3D shot list with camera, lighting, prompts, negative prompts, voiceover and subtitles.">
 <style>
-:root{--navy:#0b1f3a;--gold:#d4af37;--bg:#f6f8fc;--card:#fff;--text:#16233a;--muted:#5b6b82}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(135deg,var(--navy),#173a6b);color:#fff;padding:42px 20px;text-align:center}
-header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header h1 span{color:var(--gold)}
-header p{margin:0 auto;max-width:720px;opacity:.92;line-height:1.55}
-main{max-width:980px;margin:24px auto 60px;padding:0 16px;display:grid;gap:20px}
-.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,31,58,.08)}
-h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:650;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cfd9e8;border-radius:10px;font:inherit;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
-button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;margin:16px 8px 0 0}
-button.gold{background:var(--gold);color:#1a1400}button.ghost{background:#e9eef7;color:var(--navy)}
-.out{white-space:pre-wrap;background:#0b1f3a;color:#eef3fb;border-radius:12px;padding:16px;margin-top:16px;line-height:1.55;min-height:60px;word-break:break-word}
-small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:0 16px 36px}
+:root{--navy:#0b1f3a;--navy2:#12294d;--gold:#d4af37;--gold2:#f2d57e;--ink:#eaf0fa;--muted:#a9bcd8;--card:#10264a;--line:#24406e;--ok:#7ee2a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d3a68 0,var(--navy) 55%);color:var(--ink);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header{text-align:center;padding:34px 8px 10px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 14px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;margin:14px 0 10px}
+h1 .gold{color:var(--gold)}
+.sub{color:var(--muted);max-width:680px;margin:0 auto}
+.hero{display:flex;justify-content:center;margin:26px 0 6px}
+.stage{position:relative;width:190px;height:250px}
+.phone{position:absolute;inset:0;border:3px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#16305c,#0d2142);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.orbit{position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px 0 0 -75px;border:2px dashed rgba(212,175,55,.55);border-radius:50%;animation:spin 14s linear infinite}
+.orbit::after{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--gold)}
+.product{position:absolute;left:50%;top:44%;width:74px;height:96px;margin:-48px 0 0 -37px;border-radius:18px;background:linear-gradient(145deg,#9db89a,#5f7f63 60%,#46604c);box-shadow:inset -14px 0 24px rgba(0,0,0,.28),inset 10px 0 18px rgba(255,255,255,.25),0 18px 24px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
+.product::before{content:"";position:absolute;left:50%;top:16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#cfe6ff,#31527e 55%,#10264a);border:3px solid rgba(255,255,255,.35)}
+.product::after{content:"";position:absolute;right:-7px;top:58px;width:14px;height:26px;border-radius:6px;background:#e07b39}
+.shadow{position:absolute;left:50%;top:calc(44% + 62px);width:96px;height:16px;margin-left:-48px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(5px)}
+.subtitle-demo{position:absolute;left:8px;right:8px;bottom:16px;text-align:center;font-weight:800;font-size:1.02rem;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.subtitle-demo b{color:var(--gold);display:inline-block;animation:pop 2.4s ease-in-out infinite}
+.tag{position:absolute;font-size:.62rem;letter-spacing:.1em;color:var(--gold2);border:1px solid rgba(212,175,55,.6);border-radius:6px;padding:2px 6px;background:rgba(11,31,58,.75)}
+.tag.a{top:12px;left:10px}.tag.b{top:12px;right:10px}.tag.c{bottom:52px;right:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@media (prefers-reduced-motion:reduce){.orbit,.product,.subtitle-demo b{animation:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),var(--navy2));border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:1.15rem;margin-bottom:6px}
+.card h2 .gold{color:var(--gold)}
+.hint{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 5px;color:var(--gold2)}
+input,select,textarea{width:100%;background:#0a1c36;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 12px;font-size:1rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:13px 20px;font-size:1rem;font-weight:800;font-family:inherit}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;width:100%;margin-top:18px}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);width:100%;margin-top:10px}
+.btn-small{padding:9px 14px;font-size:.9rem;width:auto;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+#output{margin-top:22px;display:none}
+.shot{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#0c2144}
+.shot h3{font-size:1rem;color:var(--gold2)}
+.shot .meta{color:var(--muted);font-size:.88rem;margin:3px 0 9px}
+.prompt{background:#071426;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:.92rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.neg{border-color:#5a3b3b;color:#f0c9c9}
+.kv{margin:6px 0;font-size:.95rem}
+.kv b{color:var(--gold2)}
+.subline{font-weight:800}
+.subline b{color:var(--gold)}
+ul{margin:6px 0 6px 20px}
+.check li{margin:4px 0}
+footer{text-align:center;color:var(--muted);margin-top:40px;font-size:.92rem}
+footer a{color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#0e2c1c;color:var(--ok);border:1px solid var(--ok);padding:11px 18px;border-radius:12px;font-weight:700;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-<h1>3D Video <span>Skill</span></h1>
-<p>Free shot-list generator for 3D product and character videos. Describe your subject once — get a 6-shot plan with camera moves, lighting notes and ready-to-paste 3D prompts that keep the subject identical in every shot. No sign-up, runs in your browser.</p>
+  <span class="badge">Global Pick Hub · Free Creator Tool</span>
+  <h1>3D Video <span class="gold">Skill</span></h1>
+  <p class="sub">Describe your product once. Get a locked subject sheet, a timed shot list with camera + lighting + ready-to-paste prompts, voiceover lines and gold-keyword subtitles — consistent in every shot.</p>
+  <div class="hero" aria-hidden="true">
+    <div class="stage"><div class="phone">
+      <div class="orbit"></div><div class="product"></div><div class="shadow"></div>
+      <span class="tag a">360° ORBIT</span><span class="tag b">SOFT LIGHT</span><span class="tag c">PUSH-IN</span>
+      <div class="subtitle-demo">A whole <b>cinema</b></div>
+    </div></div>
+  </div>
 </header>
-<main>
-<section class="card">
-<h2>Build your 3D shot list</h2>
-<div class="row">
-<div><label for="subject">Product / subject name</label><input id="subject" placeholder="e.g. Mini Projector"></div>
-<div><label for="look">Subject look (kept identical in every prompt)</label><input id="look" placeholder="e.g. matte white cylindrical mini projector on a U-shaped rotating stand, perforated round base, orange strap tab"></div>
+
+<div class="grid">
+  <section class="card" aria-label="Product inputs">
+    <h2>1 · Your <span class="gold">product</span></h2>
+    <p class="hint">One fixed description line — shape, colour, material, signature detail. This exact line is repeated in every prompt so the product never changes.</p>
+    <label for="product">Product description (locked line)</label>
+    <textarea id="product" rows="3" placeholder="matte sage-green cylindrical mini projector on a U-shaped rotating stand, perforated round base, small orange strap tab"></textarea>
+    <label for="feature1">Hero feature 1 (real feature only)</label>
+    <input id="feature1" type="text" placeholder="rotates to face the wall or ceiling">
+    <label for="feature2">Feature 2</label>
+    <input id="feature2" type="text" placeholder="built-in speaker">
+    <label for="feature3">Feature 3 (optional)</label>
+    <input id="feature3" type="text" placeholder="fits in one hand">
+    <label for="setting">Setting (one setting for the whole film)</label>
+    <input id="setting" type="text" placeholder="calm modern living room, wooden side table">
+  </section>
+
+  <section class="card" aria-label="Style inputs">
+    <h2>2 · Style &amp; <span class="gold">format</span></h2>
+    <p class="hint">One style, one lighting setup, one camera move per shot. That discipline is what makes it look professional.</p>
+    <label for="style">Render style</label>
+    <select id="style">
+      <option value="clean">Clean studio product film</option>
+      <option value="cozy">Cozy lifestyle documentary</option>
+      <option value="premium">Premium dark (navy + gold)</option>
+      <option value="playful">Playful toy-like render</option>
+    </select>
+    <label for="lighting">Lighting (locked for every shot)</label>
+    <select id="lighting">
+      <option value="soft natural window light from the left, gentle shadows">Soft window light</option>
+      <option value="large softbox studio lighting, soft reflections, clean gradient background">Studio softbox</option>
+      <option value="dark navy background, single warm rim light, soft gold accent glow">Premium dark rim light</option>
+      <option value="bright even daylight, white and light-wood setting, airy feel">Bright daylight</option>
+      <option value="warm lamp light, cozy evening room, soft bokeh background">Warm evening lamp</option>
+      <option value="golden-hour sunlight through a window, long soft shadows">Golden hour</option>
+    </select>
+    <div class="row">
+      <div>
+        <label for="duration">Duration</label>
+        <select id="duration">
+          <option value="15">15 seconds · 5 shots</option>
+          <option value="30" selected>30 seconds · 7 shots</option>
+          <option value="45">45 seconds · 9 shots</option>
+          <option value="60">60 seconds · 11 shots</option>
+        </select>
+      </div>
+      <div>
+        <label for="aspect">Aspect ratio</label>
+        <select id="aspect">
+          <option value="9:16" selected>9:16 · Shorts / Reels</option>
+          <option value="16:9">16:9 · YouTube</option>
+          <option value="1:1">1:1 · Square</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-gold" id="generateBtn" type="button">Generate shot list</button>
+    <button class="btn btn-ghost" id="presetBtn" type="button">Load example preset</button>
+    <p class="hint" style="margin-top:12px">Honest claims rule: only features you type here appear in the plan. No invented prices, ratings, or tested claims. Everything runs in your browser — nothing is uploaded.</p>
+  </section>
 </div>
-<div class="row">
-<div><label for="feature">Hero feature to show</label><input id="feature" placeholder="e.g. rotates to project on the ceiling"></div>
-<div><label for="setting">Setting / background</label><input id="setting" placeholder="e.g. cozy dark bedroom, soft bed and plain wall"></div>
+
+<section id="output" aria-live="polite"></section>
+
+<footer>
+  <p>Built by <a href="https://github.com/globalpickhub">Global Pick Hub</a> · Full playbook in <a href="https://github.com/globalpickhub/3d-video-skill">SKILL.md on GitHub</a> · Ready-made packs in the <a href="https://globalpickhub.github.io/template-store/">Template Store</a></p>
+  <p style="margin-top:6px">MIT licensed · Original, unbranded subjects only</p>
+</footer>
 </div>
-<div class="row">
-<div><label for="style">Style</label>
-<select id="style"><option>clean studio product film</option><option>cozy lifestyle scene</option><option>playful toy-like 3D render</option><option>premium dark cinematic</option></select></div>
-<div><label for="lighting">Lighting</label>
-<select id="lighting"><option>soft window light from the left</option><option>large softbox studio light, gentle reflections</option><option>warm evening lamp light</option><option>bright daylight, clean shadows</option></select></div>
-</div>
-<div class="row">
-<div><label for="camera">Favourite camera move</label>
-<select id="camera"><option>slow orbit</option><option>smooth dolly-in</option><option>top-down</option><option>tracking shot</option><option>macro slide</option></select></div>
-<div><label for="format">Duration &amp; aspect ratio</label>
-<select id="format"><option value="30|9:16 vertical, 1080x1920">30s vertical 9:16 (Shorts/Reels)</option><option value="45|9:16 vertical, 1080x1920" selected>45s vertical 9:16 (Shorts/Reels)</option><option value="60|16:9 wide, 1920x1080">60s wide 16:9 (YouTube)</option></select></div>
-</div>
-<button class="gold" id="gen">Generate shot list</button>
-<button class="ghost" id="copy">Copy all</button>
-<div class="out" id="out">Describe your subject and press Generate.</div>
-<p><small>Tip: the subject look line is repeated word-for-word in every prompt — that is what keeps the design, colours and materials consistent. Pair this with SKILL.md in the repo for the full workflow.</small></p>
-</section>
-</main>
-<footer>Made by Global Pick Hub — useful finds, honest demos. Free &amp; open source (MIT).</footer>
+<div class="toast" id="toast">Copied</div>
+
 <script>
-const $=id=>document.getElementById(id);
-const clean=s=>s.trim().replace(/\s+/g,' ');
-function generate(){
-  const name=clean($('subject').value)||'Mini Projector';
-  const look=clean($('look').value)||'matte white cylindrical mini projector on a U-shaped rotating stand, perforated round base, orange strap tab';
-  const feature=clean($('feature').value)||'its best feature in action';
-  const setting=clean($('setting').value)||'a clean minimal studio with a soft gradient background';
-  const style=$('style').value, lighting=$('lighting').value, cam=$('camera').value;
-  const [secs,ratio]=$('format').value.split('|');
-  const SUBJECT=`${look}, clean 3D render, photorealistic materials, soft shadows, no logos, no text`;
-  const shots=[
-    ['HOOK',`Close on the ${name} already doing the impressive thing: ${feature}.`,cam,'music starts, natural product sound'],
-    ['REVEAL',`Full view of the ${name} in ${setting}; the whole design reads clearly.`,'slow orbit, 90 degrees','calm music, soft room tone'],
-    ['FEATURE CLOSE-UP',`Macro view while it shows: ${feature}. Details and materials are sharp.`,'smooth dolly-in to macro','gentle click/hum of the product'],
-    ['IN USE',`Hands place and use the ${name} in ${setting}, showing real scale.`,'tracking shot at hand height','natural handling sounds under music'],
-    ['DETAIL PASS',`Slow pass across the surface, edges and controls of the ${name}.`,'macro slide, left to right','music only, very soft'],
-    ['HERO END SHOT',`The ${name} centred, gentle rotation, clean space below for end-card text.`,'static camera, subject rotates slowly','music resolves, soft chime']
-  ];
-  const per=Math.max(3,Math.round(secs/shots.length));
-  let lines=[
-`3D SHOT LIST — ${name}`,
-`Format: ${secs}s, ${ratio}, 24-30 fps`,
-`Style: ${style} | Lighting: ${lighting}`,
-``,
-`SUBJECT SHEET (repeat exactly in every prompt)`,
-SUBJECT,
-``];
-  shots.forEach((s,i)=>{
-    lines.push(
-`SHOT ${i+1} — ${s[0]} (~${per}s)`,
-`Visual: ${s[1]}`,
-`Camera: ${s[2]} (one move only)`,
-`Lighting: ${lighting}, consistent direction`,
-`Prompt: ${SUBJECT}, in ${setting}. ${s[1]} Camera: ${s[2]}. Lighting: ${lighting}. Style: ${style}. ${ratio}.`,
-`Sound: ${s[3]}`,
-``);
-  });
-  lines.push(
-`VOICEOVER: warm calm voice, music under the voice, brief pause at each shot change.`,
-`SUBTITLES: large bold rounded font, 2-4 words at a time, white with thick black outline, key word in gold (#D4AF37), lower-middle.`,
-`END CARD: Global Pick Hub — Subscribe for more.`);
-  return lines.join('\n');
+"use strict";
+var NEGATIVE = "no logo, no brand name, no text, no watermark, no extra products, no duplicate product, no morphing, no warped shape, no changing colours, no extra fingers, no deformed hands, no clutter, no flicker, no floating objects, no harsh shadows, no blurry product";
+var STYLES = {
+  clean: "clean 3D product render, photorealistic materials, soft studio shadows, ultra-detailed, commercial product film",
+  cozy: "photorealistic 3D render, natural light, shallow depth of field, calm documentary feel, ultra-detailed",
+  premium: "premium 3D render, dark background, warm rim light, photorealistic reflections, cinematic, ultra-detailed",
+  playful: "stylised 3D render, soft rounded shapes, bright colours, soft shadows, friendly toy-like finish"
+};
+var EXPORTS = {
+  "9:16": "1080x1920, 24-30 fps, high bitrate. Product in the middle band, subtitles lower-middle, clear of right-side platform buttons.",
+  "16:9": "1920x1080, 24-30 fps, high bitrate. Product on a third, title-safe text, subtitles lower-middle.",
+  "1:1": "1080x1080, 24-30 fps, high bitrate. Product centred, edges clean, subtitles lower-middle."
+};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cap(s){s=String(s||"").trim();return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function shortName(product){
+  var words = product.replace(/^(a|an|the)\s+/i,"").trim().split(/\s+/).filter(Boolean);
+  var tail = words.slice(Math.max(0,words.length-3)).join(" ").replace(/[,.;]+$/,"");
+  return tail || "this product";
 }
-$('gen').onclick=()=>{$('out').textContent=generate()};
-$('copy').onclick=async()=>{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy all',1500)};
+function subChunk(line){
+  var words = line.replace(/[.!?"]/g,"").split(/\s+/).filter(Boolean);
+  var chunk = words.slice(0,4);
+  if(!chunk.length) return "";
+  var stop = {the:1,a:1,an:1,to:1,of:1,and:1,or:1,in:1,on:1,it:1,is:1,your:1,this:1,that:1,with:1,for:1};
+  var key = chunk.length-1, best = -1;
+  chunk.forEach(function(w,i){var score = stop[w.toLowerCase()] ? -1 : w.length; if(score>best){best=score;key=i;}});
+  return chunk.map(function(w,i){return i===key?"**"+w+"**":w;}).join(" ");
+}
+function buildPlan(ctx){
+  var f = ctx.features.filter(Boolean);
+  var f1 = f[0] || "its hero feature working";
+  var f2 = f[1] || "";
+  var f3 = f[2] || "";
+  var name = shortName(ctx.product);
+  var S = {
+    hook:{name:"Hook",cam:"slow push-in, close-up, 50mm lens feel",act:"already in motion doing its most impressive action ("+f1+"), close and moving from the first frame",vo:"Watch what this "+name+" can do.",sound:"soft whoosh in, natural product sound, music starts under voice"},
+    reveal:{name:"Reveal",cam:"slow push-in from medium shot to full product",act:"revealed in full in its setting, calm and centred",vo:"Meet the "+name+" that fits your space.",sound:"music continues, gentle room tone"},
+    orbit:{name:"Orbit",cam:"slow 120-degree orbit at product height, 50mm lens feel",act:"slowly rotating so the design reads from every side, signature details visible",vo:"Clean design, finished from every angle.",sound:"soft whoosh on the turn"},
+    feat1:{name:"Feature close-up 1",cam:"macro close-up, slow sideways slide",act:"hero feature working in close-up: "+f1,vo:cap(f1)+", shown up close.",sound:"natural click/hum of the feature, never louder than voice"},
+    feat2:{name:"Feature close-up 2",cam:"close-up, slow push-in",act:f2?("second feature working in close-up: "+f2):"material and build-quality detail pass, texture and finish in macro",vo:f2?(cap(f2)+", built right in."):"Quality materials, finished with care.",sound:"gentle pop on the detail reveal"},
+    feat3:{name:"Feature close-up 3",cam:"top-down overhead shot, product centred",act:f3?("third feature shown from above: "+f3):"controls and layout shown from above, simple and clear",vo:f3?(cap(f3)+", simple and clear."):"Simple controls, nothing complicated.",sound:"soft click sounds"},
+    detail:{name:"Detail pass",cam:"extreme macro slide across the surface",act:"materials, texture and build quality in extreme close-up",vo:"Every detail, finished with care.",sound:"quiet room tone, music low"},
+    scale:{name:"Scale / in hand",cam:"medium close-up, locked-off camera, subject motion",act:"a hand picks it up and uses it, true size reads instantly, same person and sleeves",vo:"Real size, right in your hand.",sound:"natural handling sounds"},
+    life1:{name:"Lifestyle / in use",cam:"slow tracking move alongside the product in use",act:"in real use in the setting, calm documentary feel, shallow depth of field",vo:"Made for everyday moments at home.",sound:"warm room tone, music under voice"},
+    life2:{name:"Lifestyle moment 2",cam:"slow pull-back revealing the full scene",act:"second use moment in the same setting, evening calm, same room and light",vo:"One product, part of the routine.",sound:"music swells slightly, still under voice"},
+    hero:{name:"Hero end + CTA",cam:"locked-off camera, product gently rotating, centred hero framing with end-card space",act:"centred hero shot, gentle rotation, clean background, space for end-card text",vo:"Subscribe to Global Pick Hub for more useful finds.",sound:"music resolves, soft final pop"}
+  };
+  var plans = {
+    "15":[["0-3s","hook"],["3-6s","reveal"],["6-9s","feat1"],["9-12s","scale"],["12-15s","hero"]],
+    "30":[["0-3s","hook"],["3-7s","reveal"],["7-11s","orbit"],["11-15s","feat1"],["15-19s","feat2"],["19-24s","life1"],["24-30s","hero"]],
+    "45":[["0-3s","hook"],["3-7s","reveal"],["7-12s","orbit"],["12-17s","feat1"],["17-22s","feat2"],["22-27s","feat3"],["27-32s","scale"],["32-38s","life1"],["38-45s","hero"]],
+    "60":[["0-4s","hook"],["4-9s","reveal"],["9-15s","orbit"],["15-20s","feat1"],["20-25s","feat2"],["25-30s","feat3"],["30-35s","detail"],["35-41s","scale"],["41-47s","life1"],["47-53s","life2"],["53-60s","hero"]]
+  };
+  var list = plans[ctx.duration] || plans["30"];
+  var shots = list.map(function(item,i){
+    var s = S[item[1]];
+    var prompt = ctx.product+", "+s.act+", "+ctx.setting+", "+s.cam+", "+ctx.lighting+", soft contact shadow under the product, "+ctx.styleWords;
+    return {n:i+1,time:item[0],name:s.name,camera:s.cam,visual:cap(s.act)+".",prompt:prompt,negative:NEGATIVE,vo:s.vo,subtitle:subChunk(s.vo),sound:s.sound};
+  });
+  var titles = [
+    "This "+cap(name)+" Is Genius",
+    "Small Product, Big Difference",
+    cap(f1)+" — Watch This",
+    "Why Everyone Wants This "+cap(name),
+    "The "+cap(name)+" You Didn't Know You Needed"
+  ];
+  return {shots:shots,titles:titles};
+}
+function planToText(ctx,plan){
+  var lines=[];
+  lines.push("3D VIDEO PLAN — Global Pick Hub ("+ctx.duration+"s, "+ctx.aspect+")");
+  lines.push("");
+  lines.push("SUBJECT SHEET (locked line, paste verbatim into every prompt)");
+  lines.push(ctx.product);
+  lines.push("Setting: "+ctx.setting);
+  lines.push("Lighting (locked): "+ctx.lighting);
+  lines.push("Render style (locked): "+ctx.styleWords);
+  lines.push("Logo/text rule: NO logo, NO brand name, NO text on product.");
+  lines.push("Features shown (only these): "+(ctx.features.filter(Boolean).join("; ")||"hero feature only"));
+  lines.push("");
+  plan.shots.forEach(function(s){
+    lines.push("SHOT "+s.n+" · "+s.time+" · "+s.name);
+    lines.push("Visual: "+s.visual);
+    lines.push("Camera: "+s.camera);
+    lines.push("Prompt: "+s.prompt);
+    lines.push("Negative: "+s.negative);
+    lines.push("Voiceover: \""+s.vo+"\"");
+    lines.push("Subtitle (gold keyword in **): "+s.subtitle);
+    lines.push("Sound: "+s.sound);
+    lines.push("");
+  });
+  lines.push("TITLE IDEAS");
+  plan.titles.forEach(function(t){lines.push("- "+t);});
+  lines.push("");
+  lines.push("EXPORT: "+EXPORTS[ctx.aspect]);
+  lines.push("Subtitles: large bold rounded, 2-4 words, white with thick black outline, key word gold #D4AF37, lower-middle, gentle pop-in.");
+  lines.push("Voice: warm calm American English, one fixed voice, music under voice, pause under 1s at shot changes.");
+  lines.push("Honest claims: only the features above. No invented price, rating, or tested claims.");
+  return lines.join("\n");
+}
+var lastText = "";
+function toast(msg){
+  var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},1800);
+}
+function generate(){
+  var product=document.getElementById("product").value.trim()||"matte sage-green cylindrical mini projector on a U-shaped rotating stand, perforated round base, small orange strap tab";
+  var ctx={
+    product:product.replace(/\s+/g," "),
+    features:[document.getElementById("feature1").value.trim(),document.getElementById("feature2").value.trim(),document.getElementById("feature3").value.trim()],
+    setting:document.getElementById("setting").value.trim()||"calm modern living room, wooden side table, clean wall behind",
+    styleWords:STYLES[document.getElementById("style").value]||STYLES.clean,
+    lighting:document.getElementById("lighting").value,
+    duration:document.getElementById("duration").value,
+    aspect:document.getElementById("aspect").value
+  };
+  var plan=buildPlan(ctx);
+  lastText=planToText(ctx,plan);
+  var html="";
+  html+='<div class="card"><h2>Your <span class="gold">'+esc(ctx.duration)+'s shot list</span> · '+esc(ctx.aspect)+'</h2>';
+  html+='<div class="actions"><button class="btn btn-gold btn-small" id="copyBtn" type="button">Copy full plan</button><button class="btn btn-ghost btn-small" id="dlBtn" type="button">Download .txt</button></div>';
+  html+='<h3 style="color:var(--gold2)">Subject sheet — locked line</h3>';
+  html+='<div class="prompt">'+esc(ctx.product)+'</div>';
+  html+='<p class="kv"><b>Setting:</b> '+esc(ctx.setting)+'</p>';
+  html+='<p class="kv"><b>Lighting (locked):</b> '+esc(ctx.lighting)+'</p>';
+  html+='<p class="kv"><b>Render style (locked):</b> '+esc(ctx.styleWords)+'</p>';
+  html+='<p class="kv"><b>Logo/text rule:</b> NO logo, NO brand name, NO text on product. Paste the locked line verbatim into every prompt — never retype it.</p>';
+  plan.shots.forEach(function(s){
+    html+='<article class="shot"><h3>Shot '+s.n+' · '+esc(s.time)+' · '+esc(s.name)+'</h3>';
+    html+='<p class="meta">Camera: '+esc(s.camera)+'</p>';
+    html+='<p class="kv"><b>Visual:</b> '+esc(s.visual)+'</p>';
+    html+='<div class="prompt">'+esc(s.prompt)+'</div>';
+    html+='<div class="prompt neg">Negative: '+esc(s.negative)+'</div>';
+    html+='<p class="kv"><b>Voiceover:</b> &ldquo;'+esc(s.vo)+'&rdquo;</p>';
+    html+='<p class="kv subline"><b>Subtitle:</b> '+esc(s.subtitle).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+'</p>';
+    html+='<p class="kv"><b>Sound:</b> '+esc(s.sound)+'</p></article>';
+  });
+  html+='<h3 style="color:var(--gold2);margin-top:18px">Title ideas</h3><ul>';
+  plan.titles.forEach(function(t){html+="<li>"+esc(t)+"</li>";});
+  html+="</ul>";
+  html+='<h3 style="color:var(--gold2);margin-top:18px">Export &amp; finishing</h3>';
+  html+='<p class="kv"><b>Export:</b> '+esc(EXPORTS[ctx.aspect])+"</p>";
+  html+='<p class="kv"><b>Subtitles:</b> large bold rounded, 2–4 words at a time, white with thick black outline, key word gold #D4AF37, lower-middle, gentle pop-in.</p>';
+  html+='<p class="kv"><b>Voice &amp; sound:</b> warm calm American English, one fixed voice, music under the voice, natural product sounds, pause under 1 second at each shot change.</p>';
+  html+='<h3 style="color:var(--gold2);margin-top:18px">Quality checklist</h3><ul class="check">';
+  ["Locked subject line pasted verbatim in every prompt","Same shape, colours, materials and details in every shot","Hook lands in the first 2–3 seconds, product already moving","One camera move and one action per shot","Every feature you typed gets a close-up — nothing invented","Subtitles on every line, gold keyword, clear of platform buttons","Only real facts used — no price, rating, or tested claims","Hero end shot centred with CTA: Subscribe for more"].forEach(function(c){html+="<li>☐ "+esc(c)+"</li>";});
+  html+="</ul></div>";
+  var out=document.getElementById("output");
+  out.innerHTML=html;out.style.display="block";
+  document.getElementById("copyBtn").addEventListener("click",copyPlan);
+  document.getElementById("dlBtn").addEventListener("click",downloadPlan);
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function copyPlan(){
+  function done(){toast("Plan copied");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback);}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy failed — use Download");}
+    document.body.removeChild(ta);
+  }
+}
+function downloadPlan(){
+  var blob=new Blob([lastText],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="3d-video-shot-list.txt";document.body.appendChild(a);a.click();
+  document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+  toast("Downloaded .txt");
+}
+function preset(){
+  document.getElementById("product").value="matte sage-green cylindrical mini projector on a U-shaped rotating stand, perforated round base, small orange strap tab";
+  document.getElementById("feature1").value="rotates to face the wall or ceiling";
+  document.getElementById("feature2").value="built-in speaker";
+  document.getElementById("feature3").value="fits in one hand";
+  document.getElementById("setting").value="calm modern living room, wooden side table, clean wall behind";
+  document.getElementById("style").value="clean";
+  document.getElementById("duration").value="30";
+  document.getElementById("aspect").value="9:16";
+  generate();
+}
+document.getElementById("generateBtn").addEventListener("click",generate);
+document.getElementById("presetBtn").addEventListener("click",preset);
 </script>
 </body>
 </html>
