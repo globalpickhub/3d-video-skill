@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Video Skill — Free Shot List & 3D Prompt Generator</title>
+<meta name="description" content="Free browser tool for 3D video creators: turn a product or subject into a shot list with camera moves, lighting notes and consistent 3D prompts. No sign-up.">
+<style>
+:root{--navy:#0b1f3a;--gold:#d4af37;--bg:#f6f8fc;--card:#fff;--text:#16233a;--muted:#5b6b82}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),#173a6b);color:#fff;padding:42px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:720px;opacity:.92;line-height:1.55}
+main{max-width:980px;margin:24px auto 60px;padding:0 16px;display:grid;gap:20px}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(11,31,58,.08)}
+h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cfd9e8;border-radius:10px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;margin:16px 8px 0 0}
+button.gold{background:var(--gold);color:#1a1400}button.ghost{background:#e9eef7;color:var(--navy)}
+.out{white-space:pre-wrap;background:#0b1f3a;color:#eef3fb;border-radius:12px;padding:16px;margin-top:16px;line-height:1.55;min-height:60px;word-break:break-word}
+small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:0 16px 36px}
+</style>
+</head>
+<body>
+<header>
+<h1>3D Video <span>Skill</span></h1>
+<p>Free shot-list generator for 3D product and character videos. Describe your subject once — get a 6-shot plan with camera moves, lighting notes and ready-to-paste 3D prompts that keep the subject identical in every shot. No sign-up, runs in your browser.</p>
+</header>
+<main>
+<section class="card">
+<h2>Build your 3D shot list</h2>
+<div class="row">
+<div><label for="subject">Product / subject name</label><input id="subject" placeholder="e.g. Mini Projector"></div>
+<div><label for="look">Subject look (kept identical in every prompt)</label><input id="look" placeholder="e.g. matte white cylindrical mini projector on a U-shaped rotating stand, perforated round base, orange strap tab"></div>
+</div>
+<div class="row">
+<div><label for="feature">Hero feature to show</label><input id="feature" placeholder="e.g. rotates to project on the ceiling"></div>
+<div><label for="setting">Setting / background</label><input id="setting" placeholder="e.g. cozy dark bedroom, soft bed and plain wall"></div>
+</div>
+<div class="row">
+<div><label for="style">Style</label>
+<select id="style"><option>clean studio product film</option><option>cozy lifestyle scene</option><option>playful toy-like 3D render</option><option>premium dark cinematic</option></select></div>
+<div><label for="lighting">Lighting</label>
+<select id="lighting"><option>soft window light from the left</option><option>large softbox studio light, gentle reflections</option><option>warm evening lamp light</option><option>bright daylight, clean shadows</option></select></div>
+</div>
+<div class="row">
+<div><label for="camera">Favourite camera move</label>
+<select id="camera"><option>slow orbit</option><option>smooth dolly-in</option><option>top-down</option><option>tracking shot</option><option>macro slide</option></select></div>
+<div><label for="format">Duration &amp; aspect ratio</label>
+<select id="format"><option value="30|9:16 vertical, 1080x1920">30s vertical 9:16 (Shorts/Reels)</option><option value="45|9:16 vertical, 1080x1920" selected>45s vertical 9:16 (Shorts/Reels)</option><option value="60|16:9 wide, 1920x1080">60s wide 16:9 (YouTube)</option></select></div>
+</div>
+<button class="gold" id="gen">Generate shot list</button>
+<button class="ghost" id="copy">Copy all</button>
+<div class="out" id="out">Describe your subject and press Generate.</div>
+<p><small>Tip: the subject look line is repeated word-for-word in every prompt — that is what keeps the design, colours and materials consistent. Pair this with SKILL.md in the repo for the full workflow.</small></p>
+</section>
+</main>
+<footer>Made by Global Pick Hub — useful finds, honest demos. Free &amp; open source (MIT).</footer>
+<script>
+const $=id=>document.getElementById(id);
+const clean=s=>s.trim().replace(/\s+/g,' ');
+function generate(){
+  const name=clean($('subject').value)||'Mini Projector';
+  const look=clean($('look').value)||'matte white cylindrical mini projector on a U-shaped rotating stand, perforated round base, orange strap tab';
+  const feature=clean($('feature').value)||'its best feature in action';
+  const setting=clean($('setting').value)||'a clean minimal studio with a soft gradient background';
+  const style=$('style').value, lighting=$('lighting').value, cam=$('camera').value;
+  const [secs,ratio]=$('format').value.split('|');
+  const SUBJECT=`${look}, clean 3D render, photorealistic materials, soft shadows, no logos, no text`;
+  const shots=[
+    ['HOOK',`Close on the ${name} already doing the impressive thing: ${feature}.`,cam,'music starts, natural product sound'],
+    ['REVEAL',`Full view of the ${name} in ${setting}; the whole design reads clearly.`,'slow orbit, 90 degrees','calm music, soft room tone'],
+    ['FEATURE CLOSE-UP',`Macro view while it shows: ${feature}. Details and materials are sharp.`,'smooth dolly-in to macro','gentle click/hum of the product'],
+    ['IN USE',`Hands place and use the ${name} in ${setting}, showing real scale.`,'tracking shot at hand height','natural handling sounds under music'],
+    ['DETAIL PASS',`Slow pass across the surface, edges and controls of the ${name}.`,'macro slide, left to right','music only, very soft'],
+    ['HERO END SHOT',`The ${name} centred, gentle rotation, clean space below for end-card text.`,'static camera, subject rotates slowly','music resolves, soft chime']
+  ];
+  const per=Math.max(3,Math.round(secs/shots.length));
+  let lines=[
+`3D SHOT LIST — ${name}`,
+`Format: ${secs}s, ${ratio}, 24-30 fps`,
+`Style: ${style} | Lighting: ${lighting}`,
+``,
+`SUBJECT SHEET (repeat exactly in every prompt)`,
+SUBJECT,
+``];
+  shots.forEach((s,i)=>{
+    lines.push(
+`SHOT ${i+1} — ${s[0]} (~${per}s)`,
+`Visual: ${s[1]}`,
+`Camera: ${s[2]} (one move only)`,
+`Lighting: ${lighting}, consistent direction`,
+`Prompt: ${SUBJECT}, in ${setting}. ${s[1]} Camera: ${s[2]}. Lighting: ${lighting}. Style: ${style}. ${ratio}.`,
+`Sound: ${s[3]}`,
+``);
+  });
+  lines.push(
+`VOICEOVER: warm calm voice, music under the voice, brief pause at each shot change.`,
+`SUBTITLES: large bold rounded font, 2-4 words at a time, white with thick black outline, key word in gold (#D4AF37), lower-middle.`,
+`END CARD: Global Pick Hub — Subscribe for more.`);
+  return lines.join('\n');
+}
+$('gen').onclick=()=>{$('out').textContent=generate()};
+$('copy').onclick=async()=>{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy all',1500)};
+</script>
+</body>
+</html>
